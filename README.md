@@ -1,102 +1,120 @@
-# Class Obsidian · Claudesidian for Claude Code
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-将 Claudesidian 课程笔记插件打包为 Claude Code 插件市场。包含 4 个技能、2 个命令，以及模板、参考资料和 Python 共享脚本。
+<div align="center">
 
-## 在 Claude Code 中安装
+# Class Obsidian · Claudesidian Notes
 
-在 Claude Code 对话中依次执行：
+**A Claude Code plugin that turns lecture slides, problem sets and papers into Obsidian notes**
+
+![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
+![Obsidian](https://img.shields.io/badge/Obsidian-Markdown-7C3AED?logo=obsidian&logoColor=white)
+![Version](https://img.shields.io/badge/version-0.1.6-blue)
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+
+</div>
+
+---
+
+## Overview
+
+This repository packages the `claudesidian-notes` course-notes plugin as a **Claude Code plugin marketplace**, installable with one command. The plugin has 4 skills, 2 batch commands, plus templates, references and shared Python scripts, covering the full study loop: slides → lecture notes → worked solutions → first-principles summary.
+
+The original plugin is by `iZHENGjy`. Starting from its v0.1.0, this repository adds a marketplace entry, install docs, a dependency list and macOS / Linux support, and keeps improving the quality of lecture and tutorial output (see "Changelog" below).
+
+The skills write notes in Chinese.
+
+## Features
+
+| Skill | What it does | Example prompt |
+|---|---|---|
+| `ingest-lecture` | Turns PPT / PDF / screenshots into lecture notes organized by concept, and updates the course index | "Process these slides for course AIT201, write the notes and update the index." |
+| `ingest-tutorial` | Solves a problem set or past paper, with each question in a fixed derivation-and-answer format | "Solve this tutorial, show the derivations and check them against the course principles." |
+| `distill-principles` | Distills all of a course's lecture notes into first principles + derivation tree + formula index | "Distill AIT201 into first principles and a formula index." |
+| `ingest-paper` | Converts a paper and its supplementary material to Markdown, verifying figures and naming them by figure number | "Process this paper and its supplementary material." |
+
+| Command | What it does |
+|---|---|
+| `/claudesidian-notes:distill-all` | Generates `<CODE>_principles.md` for every course that doesn't have one yet |
+| `/claudesidian-notes:audit-tutorials <CODE>` | Cross-checks all tutorial solutions of a course against its principles summary and reports issues |
+
+## Installation
+
+In a Claude Code chat:
 
 ```text
 /plugin marketplace add zhy-ai0626/class_obsidian
 /plugin install claudesidian-notes@class-obsidian
 ```
 
-安装后重启 Claude Code，在 `/plugin` 中确认插件已启用。插件名称是 `claudesidian-notes`，市场名称是 `class-obsidian`。
-
-也可以让 Claude Code 执行以下终端命令，安装到当前用户范围：
+Or from a terminal, for the current user:
 
 ```bash
 claude plugin marketplace add zhy-ai0626/class_obsidian
 claude plugin install claudesidian-notes@class-obsidian --scope user
 ```
 
-这是完整插件，安装时会一并带上 `shared/` 和模板。请保留整个插件目录结构，因为技能通过 `${CLAUDE_PLUGIN_ROOT}` 引用这些文件。
+Restart Claude Code and confirm the plugin is enabled under `/plugin`. The plugin is `claudesidian-notes`; the marketplace is `class-obsidian`.
 
-## 使用方式
+### Script dependencies
 
-在 Obsidian 笔记库根目录启动 Claude Code，说明课程代号、源材料和目标目录。默认课程目录约定为 `01_Projects/<CODE>_课名/`；`ingest-lecture` 也可指定任意课程文件夹（COURSE_ROOT）。
-
-| 技能 | 可以直接这样说 |
-|---|---|
-| `ingest-lecture` | “整理这份讲义，课程代号 AIT201，写入课程笔记并更新索引。” |
-| `ingest-tutorial` | “解这份 tutorial，写出推导过程并核对课程原理。” |
-| `distill-principles` | “把 AIT201 课程读薄，提炼第一原理、推导树与公式索引。” |
-| `ingest-paper` | “整理这篇论文及补充材料，核对图片并生成 Markdown。” |
-
-也可使用带插件命名空间的入口，例如 `/claudesidian-notes:ingest-lecture`。另外两个批处理命令是：
-
-```text
-/claudesidian-notes:distill-all
-/claudesidian-notes:audit-tutorials AIT201
-```
-
-其中 `distill-all` 原有默认扫描范围为 `01_Projects/CME*`；其他课程前缀请明确要求 Claude 调整扫描范围。
-
-### 在 Codex 中使用
-
-Codex 不会像 Claude Code 那样自动带上插件说明，建议使用 [`docs/course-ingest-prompt.md`](docs/course-ingest-prompt.md) 里的提示词模板：复制 `---` 之后的全文，填好参数区再发送。
-
-## Python 脚本依赖
-
-插件安装与脚本运行环境分别配置。处理 PDF、PPT、Word、Excel 等材料前，可克隆仓库，在虚拟环境中安装共享脚本依赖：
+Processing PDF, PPT, Word and Excel files needs extra Python packages:
 
 ```bash
 git clone https://github.com/zhy-ai0626/class_obsidian.git
 cd class_obsidian
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate            # Windows: .venv\Scripts\Activate.ps1
 python -m pip install -r plugins/claudesidian-notes/requirements.txt
 ```
 
-Windows 的虚拟环境激活命令为 `.venv\Scripts\Activate.ps1`。部分原技能示例使用 Windows 的 `py` 命令；macOS/Linux 请使用已激活虚拟环境中的 `python`，或对应的 `python3`。在该环境中进入笔记库目录，再启动 Claude Code。
+Activate this virtual environment, go to your vault, then start Claude Code.
 
-使用 MinerU 云端解析时，在**笔记库根目录**的 `.env` 中配置 `MINERU_API_TOKEN`，也可使用同名环境变量。令牌从 [MinerU](https://mineru.net/apiManage/token) 获取，保留在本机。仓库已忽略 `.env`、虚拟环境和 Python 缓存。第三方服务访问与实际材料处理需要在使用环境中配置并验证。
+For cloud PDF parsing with [MinerU](https://mineru.net/apiManage/token), set `MINERU_API_TOKEN` in a `.env` file at the vault root (or as an environment variable). `.env` is git-ignored.
 
-## 更新
+## Usage
+
+Start Claude Code at the root of your Obsidian vault and give the course code, the source material and the target folder. The default course folder is `01_Projects/<CODE>_<course name>/`; `ingest-lecture` can also target any folder.
+
+- Skills can also be called with the namespaced entry, e.g. `/claudesidian-notes:ingest-lecture`
+- `distill-all` scans `01_Projects/CME*` by default; tell Claude if your course prefixes differ
+- **Using Codex**: Codex does not load plugin instructions automatically. Use the prompt template in [`docs/course-ingest-prompt.md`](docs/course-ingest-prompt.md): copy everything after `---`, fill in the parameters and send
+
+### Updating
 
 ```text
 /plugin marketplace update class-obsidian
 /plugin update claudesidian-notes@class-obsidian
 ```
 
-更新后重启 Claude Code。
-
-## 目录与来源
+## Project Structure
 
 ```text
-.claude-plugin/marketplace.json   Claude Code 插件市场入口
+.claude-plugin/marketplace.json     # Marketplace entry
 plugins/claudesidian-notes/
-  .claude-plugin/plugin.json     插件清单
-  skills/                       4 个技能及其模板、参考资料
-  commands/                     2 个批处理命令
-  shared/                       共享资源与 Python 脚本
-  requirements.txt              脚本依赖
-  README.md                     原插件详细说明
-docs/
-  course-ingest-prompt.md        Codex 等环境用的课程整理提示词模板
+├── .claude-plugin/plugin.json      # Plugin manifest
+├── skills/                         # 4 skills with templates and references
+├── commands/                       # 2 batch commands
+├── shared/scripts/                 # Formula / image extraction, MinerU conversion, reverse audit, etc.
+├── requirements.txt                # Script dependencies
+└── README.md                       # Original plugin documentation
+docs/course-ingest-prompt.md        # Prompt template for Codex and other agents
 ```
 
-本仓库基于本机已安装的 `claudesidian-notes` v0.1.0，保留原插件作者署名 `iZHENGjy`。v0.1.1 增加 Claude Code 市场入口、安装说明和依赖清单，并修正插件元数据格式；技能正文与共享脚本保持原样。
+## Changelog
 
-- v0.1.2：`ingest-lecture` 改为"讲透优先"——新增讲透标准（直觉、动机、公式代入、过程演示、常见坑等），准确性红线收窄为"不歪曲课件事实"，正文禁用免责语，增加讲透自检。
-- v0.1.3：`ingest-lecture` 新增讲解核查（分段对照课件原图核对事实与讲解）、课件有误时的纠正规则、页码核实；命令改为 macOS/Linux 可用（`python3`、Python 替代 PowerShell），课程路径支持任意文件夹；新增 `docs/` 提示词模板。
-- v0.1.6：`ingest-tutorial` 每题改为固定版式：中文翻译 → 原题 PDF 截图 → 关键公式 / 关键规则 / 关键概念（按题型选）→ 已知条件 / 题目要求 → 分步解题（末步验算）→ 答案框，易错点与英文简答默认折叠；题内用粗体标签、不开 `###` 小标题；新增 Step 1.8 按题号截取原题图。
+| Version | Changes |
+|---|---|
+| v0.1.6 | `ingest-tutorial` uses a fixed per-question layout: Chinese translation → original question screenshot → key formulas / rules / concepts → givens → step-by-step solution (with a final check) → answer box; pitfalls and English summary collapsed by default; adds cropping of the original question image by number |
+| v0.1.3 | `ingest-lecture` adds explanation verification (paragraph by paragraph against the slide images), correction rules for slide errors, page-number checks; commands work on macOS / Linux; any course folder supported; adds the prompt template |
+| v0.1.2 | `ingest-lecture` becomes "explain it thoroughly": intuition, motivation, worked substitution, process walkthroughs, common pitfalls, plus a self-check |
+| v0.1.1 | Adds the Claude Code marketplace entry, install docs and dependency list; fixes plugin metadata |
+| v0.1.0 | Original plugin by `iZHENGjy` |
 
-结构验证命令：
+## Development
 
 ```bash
 claude plugin validate .
 claude plugin validate plugins/claudesidian-notes
 ```
 
-安装机制参考 [Claude Code 插件市场文档](https://code.claude.com/docs/en/plugin-marketplaces) 与 [插件结构文档](https://code.claude.com/docs/en/plugins-reference)。
+References: [Claude Code plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) · [Plugins reference](https://code.claude.com/docs/en/plugins-reference)
