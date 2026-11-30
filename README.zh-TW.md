@@ -108,6 +108,10 @@ docs/course-ingest-prompt.md        # Codex 等環境使用的提示詞模板
 | v0.1.1 | 增加 Claude Code 市場入口、安裝說明和依賴清單，修正外掛後設資料 |
 | v0.1.0 | 原外掛（作者 `iZHENGjy`） |
 
+## 致謝
+
+感謝 [iZHENGjy](https://github.com/iZHENGjy) 開發了原版 `claudesidian-notes` 外掛，為本專案奠定了基礎。
+
 ## 開發驗證
 
 ```bash

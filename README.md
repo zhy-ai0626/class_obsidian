@@ -110,6 +110,10 @@ docs/course-ingest-prompt.md        # Prompt template for Codex and other agents
 | v0.1.1 | Adds the Claude Code marketplace entry, install docs and dependency list; fixes plugin metadata |
 | v0.1.0 | Original plugin by `iZHENGjy` |
 
+## Acknowledgments
+
+Thank you to [iZHENGjy](https://github.com/iZHENGjy) for creating the original `claudesidian-notes` plugin that this project builds on.
+
 ## Development
 
 ```bash

@@ -108,6 +108,10 @@ docs/course-ingest-prompt.md        # Codex 等环境使用的提示词模板
 | v0.1.1 | 增加 Claude Code 市场入口、安装说明和依赖清单，修正插件元数据 |
 | v0.1.0 | 原插件（作者 `iZHENGjy`） |
 
+## 致谢
+
+感谢 [iZHENGjy](https://github.com/iZHENGjy) 开发了原版 `claudesidian-notes` 插件，为本项目打下了基础。
+
 ## 开发验证
 
 ```bash
