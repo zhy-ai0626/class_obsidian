@@ -110,7 +110,7 @@ docs/course-ingest-prompt.md        # Codex 等環境使用的提示詞模板
 
 ## 致謝
 
-感謝 [iZHENGjy](https://github.com/iZHENGjy) 開發了原版 `claudesidian-notes` 外掛，為本專案奠定了基礎。
+感謝 [iZHENGjy](https://github.com/iZHENGjy) 分享自己的專案，為 Class Obsidian 帶來了靈感。
 
 ## 開發驗證
 

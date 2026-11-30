@@ -112,7 +112,7 @@ docs/course-ingest-prompt.md        # Prompt template for Codex and other agents
 
 ## Acknowledgments
 
-Thank you to [iZHENGjy](https://github.com/iZHENGjy) for creating the original `claudesidian-notes` plugin that this project builds on.
+Thanks to [iZHENGjy](https://github.com/iZHENGjy) for sharing the project that inspired Class Obsidian.
 
 ## Development
 
